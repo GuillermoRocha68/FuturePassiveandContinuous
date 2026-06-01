@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future World: Grammar Challenge 2050</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(20, 30, 48, 0.6);
+            --card-border: rgba(0, 243, 255, 0.2);
+            --accent-cyan: #00f3ff;
+            --accent-purple: #bc13fe;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --success: #00ff88;
+            --danger: #ff3366;
+            --warning: #ffb800;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.05) 0%, transparent 50%);
+            background-attachment: fixed;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        h1, h2, h3, .futuristic-font {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, rgba(0,243,255,0.1) 0%, transparent 100%);
+            border-bottom: 2px solid var(--accent-cyan);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.1);
+            animation: fadeInDown 1s ease;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--accent-purple);
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Floating Score Tracker */
+        .score-tracker {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(11, 15, 25, 0.9);
+            border: 1px solid var(--accent-cyan);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+        }
+
+        /* Sections & Cards */
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        section:hover {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+            border-color: rgba(0, 243, 255, 0.4);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .section-number {
+            background: var(--accent-cyan);
+            color: var(--bg-color);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        /* Buttons */
+        .btn {
+            background: transparent;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-cyan);
+        }
+
+        .btn:disabled {
+            border-color: var(--text-muted);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .btn-purple {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        .btn-purple:hover {
+            background: var(--accent-purple);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-purple);
+        }
+
+        .check-container {
+            text-align: right;
+        }
+
+        /* Inputs & Selects */
+        input[type="text"], select, textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            margin-top: 5px;
+        }
+
+        input[type="text"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
+        }
+
+        select {
+            appearance: none;
+            cursor: pointer;
+            width: auto;
+            min-width: 150px;
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            margin-bottom: 15px;
+        }
+        
+        .radio-option {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: background 0.2s;
+        }
+
+        .radio-option:hover {
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        .radio-option input {
+            margin-right: 10px;
+            accent-color: var(--accent-cyan);
+        }
+
+        /* Section Specifics */
+        /* Section 1: Vocab */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .vocab-words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+
+        .vocab-badge {
+            background: rgba(188, 19, 254, 0.2);
+            border: 1px solid var(--accent-purple);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .def-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        /* Section 2: Reading */
+        .reading-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 25px;
+            border-left: 4px solid var(--accent-purple);
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Section 3: Grammar Chart */
+        .grammar-chart {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .grammar-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .grammar-card h3 {
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(0,243,255,0.3);
+            padding-bottom: 5px;
+        }
+
+        .grammar-card h3.purple {
+            color: var(--accent-purple);
+            border-bottom-color: rgba(188,19,254,0.3);
+        }
+
+        .formula {
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .ex-list li {
+            margin-bottom: 10px;
+            margin-left: 20px;
+        }
+
+        .highlight-c { color: var(--accent-cyan); font-weight: bold; }
+        .highlight-p { color: var(--accent-purple); font-weight: bold; }
+
+        /* Section 5: Scrambled */
+        .scrambled-words {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--warning);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .scramble-item { margin-bottom: 25px; }
+
+        /* Section 6: Matching */
+        .match-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .match-options {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* Section 7: Writing */
+        .word-counter {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .checklist {
+            margin-top: 15px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .check-item input {
+            margin-right: 10px;
+            accent-color: var(--accent-purple);
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Section 8: Challenge */
+        .challenge-item {
+            margin-bottom: 25px;
+        }
+        .challenge-prompt {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        .challenge-input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Dashboard */
+        #dashboard {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(20,30,48,0.9), rgba(0,0,0,0.9));
+            border: 2px solid var(--accent-cyan);
+            padding: 50px 20px;
+        }
+
+        .dashboard-content {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        .circle-score {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--accent-purple);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 30px rgba(188,19,254,0.4);
+        }
+
+        .circle-score span.perc {
+            font-size: 2.5rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            font-weight: bold;
+        }
+
+        .level-title {
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0,243,255,0.5);
+        }
+
+        /* Feedback Icons */
+        .feedback-icon {
+            font-size: 1.2rem;
+            margin-left: 10px;
+            display: none;
+        }
+
+        .correct-input { border-color: var(--success) !important; box-shadow: 0 0 8px rgba(0,255,136,0.4) !important; }
+        .incorrect-input { border-color: var(--danger) !important; box-shadow: 0 0 8px rgba(255,51,102,0.4) !important; }
+
+        .correct-text { color: var(--success); font-weight: bold; display: inline; }
+        .incorrect-text { color: var(--danger); font-weight: bold; display: inline; }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grammar-chart { grid-template-columns: 1fr; }
+            header h1 { font-size: 2rem; }
+            .score-tracker { top: auto; bottom: 20px; right: 20px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="score-tracker" id="global-score">Score: 0 / 49</div>
+
+    <div class="container">
+        <header>
+            <h1>The Future World</h1>
+            <p>Grammar Challenge 2050</p>
+            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--text-muted);">
+                Level: B2 | Focus: Future Passive & Future Continuous
+            </div>
+        </header>
+
+        <!-- SECTION 1 -->
+        <section id="sec1">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2>Vocabulary Activation</h2>
+            </div>
+            <p style="margin-bottom: 15px;">Match the futuristic words with their definitions.</p>
+            
+            <div class="vocab-words">
+                <span class="vocab-badge">1. Automation</span>
+                <span class="vocab-badge">2. Drone</span>
+                <span class="vocab-badge">3. Sustainable</span>
+                <span class="vocab-badge">4. Virtual Reality</span>
+                <span class="vocab-badge">5. Renewable Energy</span>
+                <span class="vocab-badge">6. Artificial Intelligence</span>
+                <span class="vocab-badge">7. Smart City</span>
+                <span class="vocab-badge">8. Innovation</span>
+                <span class="vocab-badge">9. Robotics</span>
+                <span class="vocab-badge">10. Digital Identity</span>
+            </div>
+
+            <div class="def-list" id="vocab-container">
+                <div class="def-item">
+                    <select class="s1-input" data-ans="6">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>The simulation of human intelligence processes by machines. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="3">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>Able to be maintained without harming the environment. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="2">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>An uncrewed flying vehicle controlled remotely. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="1">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>The use of machines or computers instead of people to do a job. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="4">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>A computer-generated simulation of a 3D image or environment. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="7">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>An urban area that uses sensors and tech to manage resources efficiently. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="5">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>Power from a source that is not depleted, like wind or solar. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="8">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>A new method, idea, or technological product. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="9">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>The branch of technology dealing with the design and operation of robots. <span class="feedback-icon"></span></span>
+                </div>
+                <div class="def-item">
+                    <select class="s1-input" data-ans="10">
+                        <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <span>Online information used by systems to verify a person's identity. <span class="feedback-icon"></span></span>
+                </div>
+            </div>
+            <div class="check-container">
+                <button class="btn" onclick="checkSection1()">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec2">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2>Reading Comprehension</h2>
+            </div>
+            
+            <div class="reading-box">
+                <h3 style="margin-bottom: 10px; color: var(--accent-cyan);">Life in Smart Cities in 2050</h3>
+                <p>By the year 2050, the way we live will have transformed completely. In the heart of smart cities, public transport <span class="highlight-c">will be controlled</span> by advanced AI systems. You won't see human drivers; instead, people <span class="highlight-p">will be travelling</span> in autonomous pods that glide silently above the streets. The majority of our energy <span class="highlight-c">will be generated</span> from renewable sources like solar and wind power, ensuring a sustainable future.</p>
+                <p style="margin-top: 10px;">Daily life will also look very different. While some people will still commute, a large percentage of the population <span class="highlight-p">will be working</span> remotely from high-tech home offices. These homes <span class="highlight-c">will be monitored</span> by smart AI that adjusts lighting and temperature automatically. Physical IDs will be a thing of the past; everywhere they go, citizens <span class="highlight-p">will be using</span> digital identities to access services, pay for goods, and even open their front doors.</p>
+                <p style="margin-top: 10px;">Furthermore, repetitive tasks will be eliminated. Deliveries will be handled efficiently, and food <span class="highlight-c">will be delivered</span> by drones straight to your window. In their free time, teenagers and adults alike <span class="highlight-p">will be exploring</span> new worlds, as they <span class="highlight-p">will be playing</span> games in fully immersive virtual reality environments. Meanwhile, new eco-friendly buildings <span class="highlight-c">will be designed</span> by robots to maximize space and efficiency. The smart city of 2050 will be a hub of innovation, where human creativity and artificial intelligence work together in harmony.</p>
+            </div>
+
+            <div id="reading-questions">
+                <!-- Q1 -->
+                <div class="question-block">
+                    <p><strong>1. What is the main idea of the text?</strong> <span class="feedback-icon q2-fb"></span></p>
+                    <div class="radio-group" data-correct="a">
+                        <label class="radio-option"><input type="radio" name="q2_1" value="a"> A) How technology will transform urban living by 2050.</label>
+                        <label class="radio-option"><input type="radio" name="q2_1" value="b"> B) Why robots are dangerous for the future.</label>
+                        <label class="radio-option"><input type="radio" name="q2_1" value="c"> C) The history of public transport.</label>
+                        <label class="radio-option"><input type="radio" name="q2_1" value="d"> D) How to build an eco-friendly house.</label>
+                    </div>
+                </div>
+                <!-- Q2 -->
+                <div class="question-block">
+                    <p><strong>2. How will public transport operate?</strong> <span class="feedback-icon q2-fb"></span></p>
+                    <div class="radio-group" data-correct="b">
+                        <label class="radio-option"><input type="radio" name="q2_2" value="a"> A) It will be driven by expert human pilots.</label>
+                        <label class="radio-option"><input type="radio" name="q2_2" value="b"> B) It will be controlled by AI systems.</label>
+                        <label class="radio-option"><input type="radio" name="q2_2" value="c"> C) It will be powered by fossil fuels.</label>
+                        <label class="radio-option"><input type="radio" name="q2_2" value="d"> D) People will walk instead.</label>
+                    </div>
+                </div>
+                <!-- Q3 -->
+                <div class="question-block">
+                    <p><strong>3. "People will be travelling..." is an example of which grammar tense?</strong> <span class="feedback-icon q2-fb"></span></p>
+                    <div class="radio-group" data-correct="c">
+                        <label class="radio-option"><input type="radio" name="q2_3" value="a"> A) Future Simple</label>
+                        <label class="radio-option"><input type="radio" name="q2_3" value="b"> B) Future Perfect</label>
+                        <label class="radio-option"><input type="radio" name="q2_3" value="c"> C) Future Continuous</label>
+                        <label class="radio-option"><input type="radio" name="q2_3" value="d"> D) Future Passive</label>
+                    </div>
+                </div>
+                <!-- Q4 -->
+                <div class="question-block">
+                    <p><strong>4. Where will the majority of energy come from?</strong> <span class="feedback-icon q2-fb"></span></p>
+                    <div class="radio-group" data-correct="d">
+                        <label class="radio-option"><input type="radio" name="q2_4" value="a"> A) Nuclear plants</label>
+                        <label class="radio-option"><input type="radio" name="q2_4" value="b"> B) Coal mines</label>
+                        <label class="radio-option"><input type="radio" name="q2_4" value="c"> C) Ocean currents</label>
+                        <label class="radio-option"><input type="radio" name="q2_4" value="d"> D) Renewable sources like solar and wind</label>
+                    </div>
+                </div>
+                <!-- Q5 -->
+                <div class="question-block">
+                    <p><strong>5. Based on the text, what does "sustainable" mean?</strong> <span class="feedback-icon q2-fb"></span></p>
+                    <div class="radio-group" data-correct="b">
+                        <label class="radio-option"><input type="radio" name="q2_5" value="a"> A) Expensive and difficult to make</label>
+                        <label class="radio-option"><input type="radio" name="q2_5" value="b"> B) Environmentally friendly and able to be maintained</label>
+                        <label class="radio-option"><input type="radio" name="q2_5" value="c"> C) Artificial and robotic</label>
+                        <label class="radio-option"><input type="radio" name="q2_5" value="d"> D) Fast and dangerous</label>
+                    </div>
+                </div>
+                <!-- Q6 -->
+                <div class="question-block">
+                    <p><strong>6. How will citizens verify who they are in 2050?</strong> <span class="feedback-icon q2-fb"></span></p>
+                    <div class="radio-group" data-correct="a">
+                        <label class="radio-option"><input type="radio" name="q2_6" value="a"> A) They will be using digital identities.</label>
+                        <label class="radio-option"><input type="radio" name="q2_6" value="b"> B) They will show physical passports.</label>
+                        <label class="radio-option"><input type="radio" name="q2_6" value="c"> C) They will scan their paper ID cards.</label>
+                        <label class="radio-option"><input type="radio" name="q2_6" value="d"> D) They won't need to verify their identity.</label>
+                    </div>
+                </div>
+                <!-- Q7 -->
+                <div class="question-block">
+                    <p><strong>7. "Food will be delivered by drones" is an example of which grammar structure?</strong> <span class="feedback-icon q2-fb"></span></p>
+                    <div class="radio-group" data-correct="d">
+                        <label class="radio-option"><input type="radio" name="q2_7" value="a"> A) Present Passive</label>
+                        <label class="radio-option"><input type="radio" name="q2_7" value="b"> B) Future Continuous</label>
+                        <label class="radio-option"><input type="radio" name="q2_7" value="c"> C) Past Perfect</label>
+                        <label class="radio-option"><input type="radio" name="q2_7" value="d"> D) Future Passive</label>
+                    </div>
+                </div>
+                <!-- Q8 -->
+                <div class="question-block">
+                    <p><strong>8. Who will design new eco-friendly buildings?</strong> <span class="feedback-icon q2-fb"></span></p>
+                    <div class="radio-group" data-correct="c">
+                        <label class="radio-option"><input type="radio" name="q2_8" value="a"> A) Teenagers</label>
+                        <label class="radio-option"><input type="radio" name="q2_8" value="b"> B) Human architects</label>
+                        <label class="radio-option"><input type="radio" name="q2_8" value="c"> C) Robots</label>
+                        <label class="radio-option"><input type="radio" name="q2_8" value="d"> D) Digital identities</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="check-container">
+                <button class="btn" onclick="checkSection2()">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec3">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2>Grammar Discovery</h2>
+            </div>
+            <p>Review the structures below before moving on to the practice exercises.</p>
+            
+            <div class="grammar-chart">
+                <!-- Passive -->
+                <div class="grammar-card">
+                    <h3>Future Passive</h3>
+                    <p><strong>Use:</strong> To focus on the action or the object receiving the action in the future, rather than who is doing it.</p>
+                    <div class="formula">Subject + will be + Past Participle</div>
+                    <ul class="ex-list">
+                        <li>New buildings <span class="highlight-c">will be designed</span> by robots.</li>
+                        <li>Food <span class="highlight-c">will be delivered</span> by drones.</li>
+                        <li>The city <span class="highlight-c">will be powered</span> by solar energy.</li>
+                    </ul>
+                </div>
+                <!-- Continuous -->
+                <div class="grammar-card">
+                    <h3 class="purple">Future Continuous</h3>
+                    <p><strong>Use:</strong> To describe an action that will be in progress at a certain time in the future.</p>
+                    <div class="formula">Subject + will be + Verb(-ing)</div>
+                    <ul class="ex-list">
+                        <li>People <span class="highlight-p">will be traveling</span> in autonomous vehicles.</li>
+                        <li>Scientists <span class="highlight-p">will be researching</span> new technologies.</li>
+                        <li>At 8 PM tomorrow, I <span class="highlight-p">will be playing</span> VR games.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec4">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2>Grammar Practice</h2>
+            </div>
+            <p style="margin-bottom: 20px;">Choose the correct option to complete the sentences.</p>
+
+            <div id="grammar-mcq">
+                <!-- 1-5 Passive -->
+                <div class="question-block">
+                    <p>1. The new bridge ______ by expert engineers next year. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="b">
+                        <option value="">Select answer...</option>
+                        <option value="a">will build</option>
+                        <option value="b">will be built</option>
+                        <option value="c">will be building</option>
+                        <option value="d">is built</option>
+                    </select>
+                </div>
+                <div class="question-block">
+                    <p>2. In 2050, all cars ______ by artificial intelligence. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="c">
+                        <option value="">Select answer...</option>
+                        <option value="a">will drive</option>
+                        <option value="b">will driving</option>
+                        <option value="c">will be driven</option>
+                        <option value="d">will driven</option>
+                    </select>
+                </div>
+                <div class="question-block">
+                    <p>3. Our final exams ______ by a computer program in the future. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="a">
+                        <option value="">Select answer...</option>
+                        <option value="a">will be marked</option>
+                        <option value="b">will be marking</option>
+                        <option value="c">will mark</option>
+                        <option value="d">are marking</option>
+                    </select>
+                </div>
+                <div class="question-block">
+                    <p>4. Solar panels ______ on every roof by the end of the decade. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="d">
+                        <option value="">Select answer...</option>
+                        <option value="a">will install</option>
+                        <option value="b">will installing</option>
+                        <option value="c">will be install</option>
+                        <option value="d">will be installed</option>
+                    </select>
+                </div>
+                <div class="question-block">
+                    <p>5. Dangerous tasks ______ by autonomous machines so humans stay safe. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="b">
+                        <option value="">Select answer...</option>
+                        <option value="a">will perform</option>
+                        <option value="b">will be performed</option>
+                        <option value="c">will be performing</option>
+                        <option value="d">are perform</option>
+                    </select>
+                </div>
+
+                <!-- 6-10 Continuous -->
+                <div class="question-block">
+                    <p>6. This time next week, I ______ on a beautiful virtual beach! <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="c">
+                        <option value="">Select answer...</option>
+                        <option value="a">will be relaxed</option>
+                        <option value="b">will relaxed</option>
+                        <option value="c">will be relaxing</option>
+                        <option value="d">will relax</option>
+                    </select>
+                </div>
+                <div class="question-block">
+                    <p>7. During the flight to Mars, astronauts ______ special daily exercises. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="a">
+                        <option value="">Select answer...</option>
+                        <option value="a">will be doing</option>
+                        <option value="b">will be done</option>
+                        <option value="c">will do</option>
+                        <option value="d">will doing</option>
+                    </select>
+                </div>
+                <div class="question-block">
+                    <p>8. Don't call me at 8 PM; my family and I ______ dinner. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="b">
+                        <option value="">Select answer...</option>
+                        <option value="a">will be eaten</option>
+                        <option value="b">will be eating</option>
+                        <option value="c">will eat</option>
+                        <option value="d">are eat</option>
+                    </select>
+                </div>
+                <div class="question-block">
+                    <p>9. Next year, scientists ______ new sustainable materials in the lab. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="c">
+                        <option value="">Select answer...</option>
+                        <option value="a">will test</option>
+                        <option value="b">will be tested</option>
+                        <option value="c">will be testing</option>
+                        <option value="d">will testing</option>
+                    </select>
+                </div>
+                <div class="question-block">
+                    <p>10. In ten years, many students ______ using virtual reality headsets instead of books. <span class="feedback-icon q4-fb"></span></p>
+                    <select class="s4-input" data-ans="d">
+                        <option value="">Select answer...</option>
+                        <option value="a">will learned</option>
+                        <option value="b">will be learned</option>
+                        <option value="c">will learn</option>
+                        <option value="d">will be learning</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="check-container">
+                <button class="btn" onclick="checkSection4()">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec5">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2>Scrambled Sentences</h2>
+            </div>
+            <p style="margin-bottom: 20px;">Reorder the words to make correct future sentences. Type the full sentence in the box.</p>
+
+            <div id="scramble-container">
+                <div class="scramble-item">
+                    <div class="scrambled-words">by / robots / will / be / built / houses</div>
+                    <input type="text" class="s5-input" placeholder="Type the correct sentence..." data-ans="houses will be built by robots">
+                    <span class="feedback-icon s5-fb"></span>
+                </div>
+                <div class="scramble-item">
+                    <div class="scrambled-words">using / people / will / virtual reality / be</div>
+                    <input type="text" class="s5-input" placeholder="Type the correct sentence..." data-ans="people will be using virtual reality">
+                    <span class="feedback-icon s5-fb"></span>
+                </div>
+                <div class="scramble-item">
+                    <div class="scrambled-words">the / monitored / city / be / will / by / AI</div>
+                    <input type="text" class="s5-input" placeholder="Type the correct sentence..." data-ans="the city will be monitored by ai">
+                    <span class="feedback-icon s5-fb"></span>
+                </div>
+                <div class="scramble-item">
+                    <div class="scrambled-words">working / home / from / we / be / will</div>
+                    <input type="text" class="s5-input" placeholder="Type the correct sentence..." data-ans="we will be working from home">
+                    <span class="feedback-icon s5-fb"></span>
+                </div>
+                <div class="scramble-item">
+                    <div class="scrambled-words">energy / generated / will / be / by / solar panels</div>
+                    <input type="text" class="s5-input" placeholder="Type the correct sentence..." data-ans="energy will be generated by solar panels">
+                    <span class="feedback-icon s5-fb"></span>
+                </div>
+                <div class="scramble-item">
+                    <div class="scrambled-words">flying / drones / be / will / the / in / sky</div>
+                    <input type="text" class="s5-input" placeholder="Type the correct sentence..." data-ans="drones will be flying in the sky">
+                    <span class="feedback-icon s5-fb"></span>
+                </div>
+                <div class="scramble-item">
+                    <div class="scrambled-words">delivered / packages / be / will / automatically</div>
+                    <input type="text" class="s5-input" placeholder="Type the correct sentence..." data-ans="packages will be delivered automatically">
+                    <span class="feedback-icon s5-fb"></span>
+                </div>
+                <div class="scramble-item">
+                    <div class="scrambled-words">traveling / space / in / tourists / will / be</div>
+                    <input type="text" class="s5-input" placeholder="Type the correct sentence..." data-ans="tourists will be traveling in space">
+                    <span class="feedback-icon s5-fb"></span>
+                </div>
+            </div>
+
+            <div class="check-container">
+                <button class="btn btn-purple" onclick="checkSection5()">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec6">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2>Matching Activity</h2>
+            </div>
+            <p style="margin-bottom: 20px;">Match the sentence beginnings to the correct endings.</p>
+            
+            <div class="match-options">
+                <div><strong>A.</strong> taking my English exam.</div>
+                <div><strong>B.</strong> cured using advanced nanobots.</div>
+                <div><strong>C.</strong> driving flying cars in the city.</div>
+                <div><strong>D.</strong> done by robotic machines.</div>
+                <div><strong>E.</strong> downloaded by millions of users worldwide.</div>
+                <div><strong>F.</strong> used to power the whole city.</div>
+                <div><strong>G.</strong> monitored by AI systems.</div>
+                <div><strong>H.</strong> learning from holographic teachers.</div>
+            </div>
+
+            <div id="matching-container">
+                <div class="match-item">
+                    <span>1. Smart homes will be...</span>
+                    <select class="s6-input" data-ans="G">
+                        <option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+                    </select>
+                    <span class="feedback-icon s6-fb"></span>
+                </div>
+                <div class="match-item">
+                    <span>2. Next decade, people will be...</span>
+                    <select class="s6-input" data-ans="C">
+                        <option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+                    </select>
+                    <span class="feedback-icon s6-fb"></span>
+                </div>
+                <div class="match-item">
+                    <span>3. Renewable energy will be...</span>
+                    <select class="s6-input" data-ans="F">
+                        <option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+                    </select>
+                    <span class="feedback-icon s6-fb"></span>
+                </div>
+                <div class="match-item">
+                    <span>4. At this time tomorrow, I will be...</span>
+                    <select class="s6-input" data-ans="A">
+                        <option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+                    </select>
+                    <span class="feedback-icon s6-fb"></span>
+                </div>
+                <div class="match-item">
+                    <span>5. The new software will be...</span>
+                    <select class="s6-input" data-ans="E">
+                        <option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+                    </select>
+                    <span class="feedback-icon s6-fb"></span>
+                </div>
+                <div class="match-item">
+                    <span>6. In 2050, diseases will be...</span>
+                    <select class="s6-input" data-ans="B">
+                        <option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+                    </select>
+                    <span class="feedback-icon s6-fb"></span>
+                </div>
+                <div class="match-item">
+                    <span>7. Soon, children will be...</span>
+                    <select class="s6-input" data-ans="H">
+                        <option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+                    </select>
+                    <span class="feedback-icon s6-fb"></span>
+                </div>
+                <div class="match-item">
+                    <span>8. Dangerous jobs will be...</span>
+                    <select class="s6-input" data-ans="D">
+                        <option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+                    </select>
+                    <span class="feedback-icon s6-fb"></span>
+                </div>
+            </div>
+            
+            <div class="check-container">
+                <button class="btn" onclick="checkSection6()">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec7">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <h2>Writing Task</h2>
+            </div>
+            <h3 style="color: var(--accent-cyan); margin-bottom: 10px;">"My Life in 2050"</h3>
+            <p>Write 120–150 words describing life in the future. Include technology, education, transportation, and communication.</p>
+            <p><strong>Rules:</strong> Use at least 3 <em>Future Passive</em> sentences and 3 <em>Future Continuous</em> sentences.</p>
+            
+            <textarea id="writing-area" rows="8" placeholder="Start writing your vision of 2050 here..."></textarea>
+            <div class="word-counter">Words: <span id="word-count-display">0</span></div>
+
+            <div class="checklist">
+                <h4>Self-Check Checklist:</h4>
+                <div class="check-item"><input type="checkbox"> I used Future Passive correctly (min 3).</div>
+                <div class="check-item"><input type="checkbox"> I used Future Continuous correctly (min 3).</div>
+                <div class="check-item"><input type="checkbox"> I wrote at least 120 words.</div>
+                <div class="check-item"><input type="checkbox"> I included future technology ideas.</div>
+            </div>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section id="sec8">
+            <div class="section-header">
+                <div class="section-number">8</div>
+                <h2>Challenge Mission</h2>
+            </div>
+            <p style="margin-bottom: 20px;">Transform the sentences. Keep the same meaning using Future Passive or Future Continuous.</p>
+            
+            <div id="challenge-container">
+                <div class="challenge-item">
+                    <p class="challenge-prompt">1. People will use robots to build houses.</p>
+                    <div class="challenge-input-group">
+                        <span>Houses</span>
+                        <input type="text" class="s8-input" style="flex: 1; min-width: 200px;" data-ans='["will be built by robots"]'>
+                        <span>.</span>
+                        <span class="feedback-icon s8-fb"></span>
+                    </div>
+                </div>
+                <div class="challenge-item">
+                    <p class="challenge-prompt">2. AI will control the traffic lights.</p>
+                    <div class="challenge-input-group">
+                        <span>The traffic lights</span>
+                        <input type="text" class="s8-input" style="flex: 1; min-width: 200px;" data-ans='["will be controlled by ai", "will be controlled by artificial intelligence"]'>
+                        <span>.</span>
+                        <span class="feedback-icon s8-fb"></span>
+                    </div>
+                </div>
+                <div class="challenge-item">
+                    <p class="challenge-prompt">3. At 8 PM tomorrow, I plan to watch a movie.</p>
+                    <div class="challenge-input-group">
+                        <span>At 8 PM tomorrow, I</span>
+                        <input type="text" class="s8-input" style="flex: 1; min-width: 200px;" data-ans='["will be watching a movie"]'>
+                        <span>.</span>
+                        <span class="feedback-icon s8-fb"></span>
+                    </div>
+                </div>
+                <div class="challenge-item">
+                    <p class="challenge-prompt">4. The company will release a new smartphone next month.</p>
+                    <div class="challenge-input-group">
+                        <span>A new smartphone</span>
+                        <input type="text" class="s8-input" style="flex: 1; min-width: 200px;" data-ans='["will be released by the company next month", "will be released next month by the company", "will be released next month"]'>
+                        <span>.</span>
+                        <span class="feedback-icon s8-fb"></span>
+                    </div>
+                </div>
+                <div class="challenge-item">
+                    <p class="challenge-prompt">5. Scientists are going to test the new medicine tomorrow.</p>
+                    <div class="challenge-input-group">
+                        <span>Tomorrow, scientists</span>
+                        <input type="text" class="s8-input" style="flex: 1; min-width: 200px;" data-ans='["will be testing the new medicine"]'>
+                        <span>.</span>
+                        <span class="feedback-icon s8-fb"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="check-container">
+                <button class="btn btn-purple" onclick="checkSection8()">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- SUBMIT / DASHBOARD TRIGGER -->
+        <div style="text-align: center; margin-bottom: 50px;">
+            <button class="btn" style="font-size: 1.5rem; padding: 15px 40px; background: rgba(0,243,255,0.1);" onclick="showFinalDashboard()">Complete Mission</button>
+            <br>
+            <button class="btn" style="border-color: var(--danger); color: var(--danger); margin-top: 15px;" onclick="resetWorksheet()">Reset Worksheet</button>
+        </div>
+
+        <!-- SECTION 9: Dashboard -->
+        <section id="dashboard" style="display: none;">
+            <div class="section-header" style="justify-content: center; border-bottom: none;">
+                <h2 class="futuristic-font" style="font-size: 2.5rem; color: var(--accent-purple);">Mission Report</h2>
+            </div>
+            
+            <div class="dashboard-content" id="dash-content">
+                <div class="circle-score">
+                    <span class="perc" id="final-perc">0%</span>
+                </div>
+                <h3 class="level-title" id="final-level">Future Learner</h3>
+                <p style="font-size: 1.2rem; color: var(--text-main);">Total Points: <span id="final-points" style="color: var(--accent-cyan); font-weight: bold;">0</span> / 49</p>
+                
+                <div style="margin-top: 30px; text-align: left; max-width: 400px; margin-left: auto; margin-right: auto; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 10px;">
+                    <h4 style="color: var(--text-muted); margin-bottom: 10px; text-align: center;">Performance Levels:</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 5px;"><span style="color: var(--success);">90–100%:</span> Future Expert</li>
+                        <li style="margin-bottom: 5px;"><span style="color: var(--accent-cyan);">75–89%:</span> Innovation Leader</li>
+                        <li style="margin-bottom: 5px;"><span style="color: var(--warning);">60–74%:</span> Technology Explorer</li>
+                        <li><span style="color: var(--danger);">Below 60%:</span> Future Learner</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Score Tracking
+        let scores = {
+            s1: { earned: 0, max: 10, checked: false },
+            s2: { earned: 0, max: 8, checked: false },
+            s4: { earned: 0, max: 10, checked: false },
+            s5: { earned: 0, max: 8, checked: false },
+            s6: { earned: 0, max: 8, checked: false },
+            s8: { earned: 0, max: 5, checked: false }
+        };
+
+        const totalMaxPoints = 49;
+
+        // Utility: String Normalizer
+        function normalizeStr(str) {
+            if (!str) return "";
+            return str.toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        // Utility: Update Global Score
+        function updateGlobalScore() {
+            let totalEarned = 0;
+            for (let section in scores) {
+                totalEarned += scores[section].earned;
+            }
+            document.getElementById('global-score').innerText = `Score: ${totalEarned} / ${totalMaxPoints}`;
+            return totalEarned;
+        }
+
+        // Section 1: Vocab
+        function checkSection1() {
+            if (scores.s1.checked) return;
+            const inputs = document.querySelectorAll('.s1-input');
+            let sectionScore = 0;
+
+            inputs.forEach(input => {
+                const icon = input.nextElementSibling.querySelector('.feedback-icon');
+                icon.style.display = 'inline';
+                
+                if (input.value === input.dataset.ans) {
+                    input.classList.add('correct-input');
+                    icon.innerHTML = '✅';
+                    sectionScore++;
+                } else {
+                    input.classList.add('incorrect-input');
+                    icon.innerHTML = '❌';
+                }
+                input.disabled = true;
+            });
+
+            scores.s1.earned = sectionScore;
+            scores.s1.checked = true;
+            event.target.disabled = true;
+            event.target.innerText = "Checked";
+            updateGlobalScore();
+        }
+
+        // Section 2: Reading
+        function checkSection2() {
+            if (scores.s2.checked) return;
+            const blocks = document.querySelectorAll('#reading-questions .question-block');
+            let sectionScore = 0;
+
+            blocks.forEach((block, index) => {
+                const group = block.querySelector('.radio-group');
+                const correctAns = group.dataset.correct;
+                const radios = group.querySelectorAll('input[type="radio"]');
+                const icon = block.querySelector('.feedback-icon');
+                icon.style.display = 'inline';
+
+                let selectedVal = null;
+                radios.forEach(r => {
+                    if (r.checked) selectedVal = r.value;
+                    r.disabled = true;
+                });
+
+                if (selectedVal === correctAns) {
+                    icon.innerHTML = '✅';
+                    sectionScore++;
+                } else {
+                    icon.innerHTML = '❌';
+                    // Highlight correct option text
+                    radios.forEach(r => {
+                        if(r.value === correctAns) r.parentElement.style.color = "var(--success)";
+                    });
+                }
+            });
+
+            scores.s2.earned = sectionScore;
+            scores.s2.checked = true;
+            event.target.disabled = true;
+            event.target.innerText = "Checked";
+            updateGlobalScore();
+        }
+
+        // Section 4: Grammar Practice
+        function checkSection4() {
+            if (scores.s4.checked) return;
+            const inputs = document.querySelectorAll('.s4-input');
+            let sectionScore = 0;
+
+            inputs.forEach((input, index) => {
+                const icon = document.querySelectorAll('.q4-fb')[index];
+                icon.style.display = 'inline';
+                
+                if (input.value === input.dataset.ans) {
+                    input.classList.add('correct-input');
+                    icon.innerHTML = '✅';
+                    sectionScore++;
+                } else {
+                    input.classList.add('incorrect-input');
+                    icon.innerHTML = '❌';
+                    // Show correct answer
+                    let correctText = input.querySelector(`option[value="${input.dataset.ans}"]`).innerText;
+                    let span = document.createElement('span');
+                    span.className = 'correct-text';
+                    span.innerText = ` (${correctText})`;
+                    icon.after(span);
+                }
+                input.disabled = true;
+            });
+
+            scores.s4.earned = sectionScore;
+            scores.s4.checked = true;
+            event.target.disabled = true;
+            event.target.innerText = "Checked";
+            updateGlobalScore();
+        }
+
+        // Section 5: Scrambled
+        function checkSection5() {
+            if (scores.s5.checked) return;
+            const inputs = document.querySelectorAll('.s5-input');
+            let sectionScore = 0;
+
+            inputs.forEach((input, index) => {
+                const icon = document.querySelectorAll('.s5-fb')[index];
+                icon.style.display = 'inline';
+                
+                let userAns = normalizeStr(input.value);
+                let correctAns = normalizeStr(input.dataset.ans);
+
+                if (userAns === correctAns) {
+                    input.classList.add('correct-input');
+                    icon.innerHTML = '✅';
+                    sectionScore++;
+                } else {
+                    input.classList.add('incorrect-input');
+                    icon.innerHTML = '❌';
+                    let span = document.createElement('div');
+                    span.className = 'correct-text';
+                    span.style.display = 'block';
+                    span.style.marginTop = '5px';
+                    span.style.fontSize = '0.9rem';
+                    span.innerText = `Answer: ${input.dataset.ans}`;
+                    input.after(span);
+                }
+                input.disabled = true;
+            });
+
+            scores.s5.earned = sectionScore;
+            scores.s5.checked = true;
+            event.target.disabled = true;
+            event.target.innerText = "Checked";
+            updateGlobalScore();
+        }
+
+        // Section 6: Matching
+        function checkSection6() {
+            if (scores.s6.checked) return;
+            const inputs = document.querySelectorAll('.s6-input');
+            let sectionScore = 0;
+
+            inputs.forEach((input, index) => {
+                const icon = document.querySelectorAll('.s6-fb')[index];
+                icon.style.display = 'inline';
+                
+                if (input.value === input.dataset.ans) {
+                    input.classList.add('correct-input');
+                    icon.innerHTML = '✅';
+                    sectionScore++;
+                } else {
+                    input.classList.add('incorrect-input');
+                    icon.innerHTML = `❌ (Correct: ${input.dataset.ans})`;
+                }
+                input.disabled = true;
+            });
+
+            scores.s6.earned = sectionScore;
+            scores.s6.checked = true;
+            event.target.disabled = true;
+            event.target.innerText = "Checked";
+            updateGlobalScore();
+        }
+
+        // Section 7: Word Counter
+        const textArea = document.getElementById('writing-area');
+        const wordCountDisplay = document.getElementById('word-count-display');
+        
+        textArea.addEventListener('input', function() {
+            let text = this.value.trim();
+            let words = text === "" ? 0 : text.split(/\s+/).length;
+            wordCountDisplay.innerText = words;
+            if(words >= 120) {
+                wordCountDisplay.style.color = "var(--success)";
+            } else {
+                wordCountDisplay.style.color = "var(--text-muted)";
+            }
+        });
+
+        // Section 8: Challenge
+        function checkSection8() {
+            if (scores.s8.checked) return;
+            const inputs = document.querySelectorAll('.s8-input');
+            let sectionScore = 0;
+
+            inputs.forEach((input, index) => {
+                const icon = document.querySelectorAll('.s8-fb')[index];
+                icon.style.display = 'inline';
+                
+                let userAns = normalizeStr(input.value);
+                // Parse the JSON array of acceptable answers
+                let possibleAnswers = JSON.parse(input.dataset.ans);
+                
+                let isCorrect = false;
+                for(let ans of possibleAnswers) {
+                    if(userAns === normalizeStr(ans)) {
+                        isCorrect = true;
+                        break;
+                    }
+                }
+
+                if (isCorrect) {
+                    input.classList.add('correct-input');
+                    icon.innerHTML = '✅';
+                    sectionScore++;
+                } else {
+                    input.classList.add('incorrect-input');
+                    icon.innerHTML = '❌';
+                    let span = document.createElement('div');
+                    span.className = 'correct-text';
+                    span.style.display = 'block';
+                    span.style.marginTop = '5px';
+                    span.style.fontSize = '0.9rem';
+                    span.innerText = `Expected: ${possibleAnswers[0]}`;
+                    input.parentElement.after(span);
+                }
+                input.disabled = true;
+            });
+
+            scores.s8.earned = sectionScore;
+            scores.s8.checked = true;
+            event.target.disabled = true;
+            event.target.innerText = "Checked";
+            updateGlobalScore();
+        }
+
+        // Dashboard & Results
+        function showFinalDashboard() {
+            // Force check any unchecked sections
+            if(!scores.s1.checked) document.querySelector('#sec1 .btn').click();
+            if(!scores.s2.checked) document.querySelector('#sec2 .btn').click();
+            if(!scores.s4.checked) document.querySelector('#sec4 .btn').click();
+            if(!scores.s5.checked) document.querySelector('#sec5 .btn').click();
+            if(!scores.s6.checked) document.querySelector('#sec6 .btn').click();
+            if(!scores.s8.checked) document.querySelector('#sec8 .btn').click();
+
+            const total = updateGlobalScore();
+            const percentage = Math.round((total / totalMaxPoints) * 100);
+            
+            document.getElementById('final-points').innerText = total;
+            document.getElementById('final-perc').innerText = percentage + '%';
+
+            let levelText = "";
+            let levelColor = "";
+
+            if (percentage >= 90) {
+                levelText = "Future Expert";
+                levelColor = "var(--success)";
+            } else if (percentage >= 75) {
+                levelText = "Innovation Leader";
+                levelColor = "var(--accent-cyan)";
+            } else if (percentage >= 60) {
+                levelText = "Technology Explorer";
+                levelColor = "var(--warning)";
+            } else {
+                levelText = "Future Learner";
+                levelColor = "var(--danger)";
+            }
+
+            const levelElement = document.getElementById('final-level');
+            levelElement.innerText = levelText;
+            levelElement.style.color = levelColor;
+            levelElement.style.textShadow = `0 0 10px ${levelColor}`;
+            document.querySelector('.circle-score').style.borderColor = levelColor;
+            document.querySelector('.circle-score').style.boxShadow = `0 0 30px ${levelColor}`;
+
+            const dash = document.getElementById('dashboard');
+            dash.style.display = 'block';
+            document.getElementById('dash-content').style.display = 'block';
+            
+            // Scroll to dashboard smoothly
+            dash.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reset
+        function resetWorksheet() {
+            if(confirm("Are you sure you want to reset the entire worksheet? All progress will be lost.")) {
+                window.scrollTo(0, 0);
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
